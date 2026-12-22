@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 150" role="img" aria-labelledby="title">
+    <title id="title">A custom link can trigger a Brave prompt. The extension cancels the click before Brave handles it.</title>
+    <rect width="850" height="150" rx="12" fill="#142033"/>
+    <path d="M213 75 H251 V39 H315 M251 75 V111 H315" fill="none" stroke="#9bacc7" stroke-width="2"/>
+    <path d="M315 33l10 6-10 6zm0 72l10 6-10 6z" fill="#9bacc7"/>
+    <g font-family="sans-serif" font-size="18" fill="white">
+        <text x="25" y="81">Custom link click</text>
+        <text x="345" y="45" fill="#ffc98c">Guard off</text>
+        <text x="475" y="45">Brave asks to open xdg-open</text>
+        <text x="345" y="117" fill="#65e5cd">Guard on</text>
+        <text x="475" y="117">The script cancels the click</text>
+    </g>
+</svg>
