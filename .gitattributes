@@ -1,0 +1,9 @@
+# Normalize line endings to LF for consistent style across platforms.
+* text=auto eol=lf
+
+# Generated diagram: treat it as binary so Git never diffs or merges its
+# contents. `binary` is a macro for `-diff -merge -text`.
+*.svg binary
+
+# Browser screenshots
+*.png binary
