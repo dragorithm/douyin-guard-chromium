@@ -1,0 +1,8 @@
+{
+    "extensionName": {
+        "message": "Douyin Guard for Chromium"
+    },
+    "extensionDescription": {
+        "message": "Prevent the Douyin website from opening external applications."
+    }
+}
