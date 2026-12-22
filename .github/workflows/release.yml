@@ -1,0 +1,52 @@
+name: Build and release
+on:
+    push:
+        branches: ['**']
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '24'
+            - uses: pnpm/action-setup@v4
+            - run: pnpm install --frozen-lockfile
+            - name: Check formatting with Prettier
+              run: pnpm format:check
+            - name: Check spelling with CSpell
+              run: pnpm spellcheck
+            - run: bash build.sh
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: extension
+                  path: dist/*
+                  if-no-files-found: error
+
+    release:
+        needs: build
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/download-artifact@v4
+              with:
+                  name: extension
+            - name: Publish the tested archive
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+              run: |
+                  sha256sum -c douyin-guard-chromium.zip.sha256
+                  tag="build-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+                  gh release create "$tag" douyin-guard-chromium.zip douyin-guard-chromium.zip.sha256 \
+                    --target "$GITHUB_SHA" --title "Douyin Guard for Chromium · $tag" \
+                    --notes "Built from commit $GITHUB_SHA. Extract douyin-guard-chromium.zip and load the extracted folder in your browser."
