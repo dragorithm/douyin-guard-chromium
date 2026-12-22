@@ -1,0 +1,21 @@
+{
+    "name": "douyin-guard-chromium",
+    "private": true,
+    "license": "Apache-2.0",
+    "packageManager": "pnpm@11.25.0",
+    "scripts": {
+        "icons": "node scripts/generate-icons.mjs",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "spellcheck": "cspell --no-progress --gitignore '**/*' '.github/**/*.yml'",
+        "check": "pnpm format:check && pnpm spellcheck",
+        "test": "node --test tests/guard.test.cjs",
+        "build": "bash build.sh"
+    },
+    "devDependencies": {
+        "@cspell/dict-en-gb": "^5.0.41",
+        "cspell": "^9.8.0",
+        "prettier": "^3.10.3",
+        "sharp": "0.34.5"
+    }
+}
