@@ -74,7 +74,7 @@ pnpm build
 (cd dist && sha256sum -c douyin-guard-chromium.zip.sha256)
 ```
 
-[单元测试](../../tests/guard.test.cjs)通过模拟浏览器接口，检查哪些链接会被拦截或放行。
+[单元测试](../../tests/guard.test.js)通过模拟浏览器接口，检查哪些链接会被拦截或放行。
 
 构建时，Sharp 从 [SVG 图标](../../assets/icon.svg)生成清单指定尺寸的 PNG。Git 忽略 `extension/icons/`。构建脚本运行测试，将扩展、图标和许可文件打包，检查 ZIP 并生成 SHA-256 校验文件。
 

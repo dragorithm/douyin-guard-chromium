@@ -71,7 +71,7 @@ pnpm build
 
 解壓 `dist/douyin-guard-chromium.zip` 就可以試用，亦可以直接載入 [extension](../../extension/)。Sharp 會用 [SVG 圖示](../../assets/icon.svg) 產生各個尺寸嘅 PNG，Git 會忽略 `extension/icons/`。
 
-[單元測試](../../tests/guard.test.cjs)會模擬瀏覽器介面，檢查邊啲連結會被攔截、邊啲會放行。
+[單元測試](../../tests/guard.test.js)會模擬瀏覽器介面，檢查邊啲連結會被攔截、邊啲會放行。
 
 ### 喺真正嘅抖音網頁驗證
 

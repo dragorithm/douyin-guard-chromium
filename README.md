@@ -74,7 +74,7 @@ pnpm build
 (cd dist && sha256sum -c douyin-guard-chromium.zip.sha256)
 ```
 
-The [unit tests](tests/guard.test.cjs) use simulated browser interfaces to check which links the extension blocks or allows.
+The [unit tests](tests/guard.test.js) use simulated browser interfaces to check which links the extension blocks or allows.
 
 The build runs the tests, packages the extension, icons and licences, checks the ZIP and writes a SHA-256 checksum. You can load the extracted archive using the steps above.
 

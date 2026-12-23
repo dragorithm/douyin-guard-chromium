@@ -1,16 +1,27 @@
-const test = require('node:test')
-const assert = require('node:assert/strict')
-const manifest = require('../extension/manifest.json')
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-class Frame {
-    set src(value) {
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
+const manifest = readJson(new URL('../extension/manifest.json', import.meta.url))
+
+const Frame = function () {}
+const Link = function () {}
+const Area = function () {}
+
+Object.defineProperty(Frame.prototype, 'src', {
+    configurable: true,
+    set(value) {
         this.value = value
-    }
-    setAttribute(name, value) {
-        this[name] = value
-    }
+    },
+})
+
+Frame.prototype.setAttribute = function (name, value) {
+    this[name] = value
 }
-class Link {}
+
 const events = {}
 const listen = (name, fn) => {
     events[name] = fn
@@ -18,11 +29,11 @@ const listen = (name, fn) => {
 Object.assign(globalThis, {
     HTMLIFrameElement: Frame,
     HTMLAnchorElement: Link,
-    HTMLAreaElement: class {},
+    HTMLAreaElement: Area,
     document: { baseURI: 'https://www.douyin.com/' },
     window: { open: (url) => url, addEventListener: listen, navigation: { addEventListener: listen } },
 })
-require('../extension/guard.js')
+await import('../extension/guard.js')
 
 test('the manifest limits injection to the intended host', () => {
     assert.equal(manifest.manifest_version, 3)
@@ -63,9 +74,7 @@ for (const [url, blocked] of [
 }
 
 test('all languages provide the localised manifest fields', () => {
-    const { readdirSync } = require('node:fs')
-    const { join } = require('node:path')
-    const root = join(__dirname, '../extension/_locales')
+    const root = fileURLToPath(new URL('../extension/_locales/', import.meta.url))
     const locales = []
     for (const entry of readdirSync(root, { withFileTypes: true })) {
         if (entry.isDirectory()) locales.push(entry.name)
@@ -89,7 +98,7 @@ test('all languages provide the localised manifest fields', () => {
     }
     keys.sort()
     for (const locale of locales) {
-        const catalogue = require(join(root, locale, 'messages.json'))
+        const catalogue = readJson(join(root, locale, 'messages.json'))
         assert.deepEqual(Object.keys(catalogue).sort(), keys, locale)
         for (const key of keys) assert.ok(catalogue[key].message.trim(), locale + ' ' + key)
     }

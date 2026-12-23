@@ -1,15 +1,16 @@
 {
     "name": "douyin-guard-chromium",
     "private": true,
+    "type": "module",
     "license": "Apache-2.0",
     "packageManager": "pnpm@11.25.0",
     "scripts": {
-        "icons": "node scripts/generate-icons.mjs",
+        "icons": "node scripts/generate-icons.js",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "spellcheck": "cspell --no-progress --gitignore '**/*' '.github/**/*.yml'",
         "check": "pnpm format:check && pnpm spellcheck",
-        "test": "node --test tests/guard.test.cjs",
+        "test": "node --test tests/guard.test.js",
         "build": "bash build.sh"
     },
     "devDependencies": {
