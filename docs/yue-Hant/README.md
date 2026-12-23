@@ -95,4 +95,4 @@ pnpm build
 
 ## 授權
 
-項目採用 [Apache 2.0](../../LICENSE)。[圖示](../../assets/icon.svg)喺 [Garuda Technology 嘅 TikTok 原圖](https://www.svgrepo.com/svg/452114/tiktok)加咗紅色交叉。原圖採用 [MIT 授權](../../extension/ICON-LICENCE.txt)。
+項目採用 [Apache 2.0](../../LICENSE)。[圖示](../../assets/icon.svg)喺 [Garuda Technology 嘅原圖](https://www.svgrepo.com/svg/452114/tiktok)加咗紅色交叉。原圖採用 [MIT 授權](../../extension/ICON-LICENCE.txt)。

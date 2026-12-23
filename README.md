@@ -106,4 +106,4 @@ Under developer guidance, a large language model generated code, tests and docum
 
 Distributed under the [Apache Licence, Version 2.0](LICENSE).
 
-The [icon](assets/icon.svg) adapts [Garuda Technology’s TikTok artwork](https://www.svgrepo.com/svg/452114/tiktok) with a red cross. The original artwork is covered by the [MIT licence](extension/ICON-LICENCE.txt).
+The [icon](assets/icon.svg) adapts [artwork by Garuda Technology](https://www.svgrepo.com/svg/452114/tiktok) with a red cross. The original artwork is covered by the [MIT licence](extension/ICON-LICENCE.txt).

@@ -106,4 +106,4 @@ pnpm build
 
 專案採用 [Apache 2.0 授權條款](../../LICENSE)。
 
-[專案圖示](../../assets/icon.svg)在 [Garuda Technology 的 TikTok 原圖](https://www.svgrepo.com/svg/452114/tiktok)上新增了紅叉。原圖採用 [MIT 授權條款](../../extension/ICON-LICENCE.txt)。
+[專案圖示](../../assets/icon.svg)在 [Garuda Technology 的原圖](https://www.svgrepo.com/svg/452114/tiktok)上新增了紅叉。原圖採用 [MIT 授權條款](../../extension/ICON-LICENCE.txt)。
