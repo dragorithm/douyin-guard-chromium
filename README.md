@@ -100,7 +100,7 @@ To verify the first release, open **Actions → Build and release**, check both 
 
 ## AI disclosure
 
-Under developer guidance, a large language model generated code, tests and documentation for this project. AI also grouped the changes into the first eight commits and wrote their commit messages.
+Under developer guidance, a large language model generated code, tests and documentation for this project. It also organised changes into commits and wrote commit messages.
 
 ## Licence
 
