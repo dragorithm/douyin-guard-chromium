@@ -22,7 +22,7 @@
 - ungoogled-chromium: 205645484+dragorithm@users.noreply.github.com
 - Brave: 205645484+dragorithm@users.noreply.github.com
 
-AI 测试在 Linux 本地模拟页面上使用 `bytedance://test`。
+AI 测试在 GNU/Linux 本地模拟页面上使用 `bytedance://test`。
 
 ## 针对哪种弹窗？
 
@@ -32,7 +32,7 @@ AI 测试在 Linux 本地模拟页面上使用 `bytedance://test`。
 
 ### 同一个链接，分别点击两次
 
-以下两张截图来自 Linux 上的 Brave。测试工具在抖音网址下提供了**本地模拟页面**，让扩展可以匹配域名。测试使用虚构的协议，没有加载抖音线上内容。
+以下两张截图来自 GNU/Linux 上的 Brave。测试工具在抖音网址下提供了**本地模拟页面**，让扩展可以匹配域名。测试使用虚构的协议，没有加载抖音线上内容。
 
 **关闭扩展**后，点击测试链接，Brave 弹出确认框。
 
@@ -65,7 +65,7 @@ AI 测试在 Linux 本地模拟页面上使用 `bytedance://test`。
 
 ## 构建与测试
 
-在 Linux 上准备 Node.js 24、pnpm 11.25.0、Bash、Info-ZIP（`zip` 和 `unzip`）及 GNU Coreutils。在项目根目录运行以下命令。
+在 GNU/Linux 上准备 Node.js 24、pnpm 11.25.0、Bash、Info-ZIP（`zip` 和 `unzip`）及 GNU Coreutils。在项目根目录运行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile

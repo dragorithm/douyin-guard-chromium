@@ -22,11 +22,11 @@ The extension makes no network requests, stores no browsing data and leaves the 
 - ungoogled-chromium: 205645484+dragorithm@users.noreply.github.com
 - Brave: 205645484+dragorithm@users.noreply.github.com
 
-AI tests used a local simulation on Linux with `bytedance://test`.
+AI tests used a local simulation on GNU/Linux with `bytedance://test`.
 
 ## Which prompt does this target?
 
-Look for **Open xdg-open?** above the page in Brave on Linux. Brave asks whether it may pass a link to a desktop application. Douyin Guard intercepts the request before the dialogue appears. Sign-in prompts, adverts and verification forms on the page are outside its scope.
+Look for **Open xdg-open?** above the page in Brave on GNU/Linux. Brave asks whether it may pass a link to a desktop application. Douyin Guard intercepts the request before the dialogue appears. Sign-in prompts, adverts and verification forms on the page are outside its scope.
 
 ![How a custom link click reaches Brave with the guard off and stops with it on](docs/images/request.svg)
 
@@ -65,7 +65,7 @@ The allowlist contains `http:`, `https:`, `about:`, `blob:`, `data:`, `javascrip
 
 ## Build and test
 
-Use Node.js 24, pnpm 11.25.0, Bash, Info-ZIP (`zip` and `unzip`) and GNU Coreutils on Linux. Edit [assets/icon.svg](assets/icon.svg) to change the icon. Each build uses Sharp to generate the PNG sizes listed in the manifest. Git ignores the generated files in `extension/icons/`.
+Use Node.js 24, pnpm 11.25.0, Bash, Info-ZIP (`zip` and `unzip`) and GNU Coreutils on GNU/Linux. Edit [assets/icon.svg](assets/icon.svg) to change the icon. Each build uses Sharp to generate the PNG sizes listed in the manifest. Git ignores the generated files in `extension/icons/`.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -82,7 +82,7 @@ The build runs the tests, packages the extension, icons and licences, checks the
 
 Use the same Brave profile, URL and Shields settings for both runs. Disable the extension, reload the page and record whether the dialogue appears. Choose **Cancel** if prompted. Enable the extension, reload and repeat the same actions. Disable it once more to see whether the prompt returns.
 
-If the first run produces no prompt, the comparison is inconclusive. Earlier tests reproduced the dialogue on simulated pages in Linux Brave. The live site’s current behaviour and the exact scheme behind the original prompt remain unverified.
+If the first run produces no prompt, the comparison is inconclusive. Earlier tests reproduced the dialogue in Brave on GNU/Linux using simulated pages. The live site’s current behaviour and the exact scheme behind the original prompt remain unverified.
 
 ## Formatting and spelling
 

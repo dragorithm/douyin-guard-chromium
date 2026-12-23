@@ -22,7 +22,7 @@
 - ungoogled-chromium: 205645484+dragorithm@users.noreply.github.com
 - Brave: 205645484+dragorithm@users.noreply.github.com
 
-AI 喺 Linux 用本機模擬網頁測試 `bytedance://test`。
+AI 喺 GNU/Linux 用本機模擬網頁測試 `bytedance://test`。
 
 ## 針對邊種提示？
 
@@ -59,7 +59,7 @@ AI 喺 Linux 用本機模擬網頁測試 `bytedance://test`。
 
 ## 建置同測試
 
-喺 Linux 準備好 Node.js 24、pnpm 11.25.0、Bash、Info-ZIP 同 GNU Coreutils，再喺項目根目錄執行以下指令。
+喺 GNU/Linux 準備好 Node.js 24、pnpm 11.25.0、Bash、Info-ZIP 同 GNU Coreutils，再喺項目根目錄執行以下指令。
 
 ```sh
 pnpm install --frozen-lockfile
