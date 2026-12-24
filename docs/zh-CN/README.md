@@ -2,7 +2,7 @@
 
 # 抖音卫士 · Douyin Guard for Chromium
 
-[English (UK)](../../README.md) | **简体中文** | [繁體中文](../zh-TW/README.md) | [粵語（粵港澳）](../yue-Hant/README.md)
+[English (UK)](../../README.md) | **简体中文**
 
 **抖音卫士**是一款适用于 Chromium 系浏览器的轻量级扩展。它拦截 `www.douyin.com` 上常见的外部应用唤起请求，减少「要打开 xdg-open 吗？」这类弹窗。安装后刷新页面即可生效。
 
@@ -86,13 +86,15 @@ pnpm build
 
 ## 格式和拼写
 
-安装依赖后，运行 `pnpm check` 检查代码格式和英式英语拼写。运行 `pnpm format` 应用 Prettier 格式。Prettier 会跳过扩展源码，CSpell 仍会检查这些文件。
+安装依赖后，运行 `pnpm check` 检查代码格式、英式英语拼写和依赖许可证。运行 `pnpm format` 应用 Prettier 格式。Prettier 会跳过扩展源码，CSpell 仍会检查这些文件。
+
+开发工具见[开发依赖说明](DEPENDENCIES.md)。
 
 ## 通过 GitHub 发布
 
 将项目内容放在仓库根目录，包含隐藏的 `.github` 目录。启用 GitHub Actions，允许发布任务写入仓库内容。[工作流](../../.github/workflows/release.yml)使用内置令牌，无需个人令牌。
 
-- 推送分支或提交拉取请求时，CI 先检查格式和拼写。检查失败会停止构建，CI 不会修改文件。成功后上传 ZIP 和校验文件。
+- 推送分支或提交拉取请求时，CI 先检查格式、拼写和依赖许可证。检查失败会停止构建，CI 不会修改文件。成功后上传 ZIP 和校验文件。
 - 推送到默认分支并通过检查后，自动发布 GitHub Release。仅修改文档也会触发发布，推送标签不会重复构建。
 - 发布标签采用 `build-<run ID>-<attempt>`。扩展版本仍为 `1.0`，手动加载的扩展需要手动更新。
 

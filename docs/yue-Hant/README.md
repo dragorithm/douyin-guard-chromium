@@ -2,7 +2,7 @@
 
 # 抖音衛士 · Douyin Guard for Chromium
 
-[English (UK)](../../README.md) | [简体中文](../zh-CN/README.md) | [繁體中文](../zh-TW/README.md) | **粵語（粵港澳）**
+[English (UK)](../../README.md) | **粵語（粵港澳）**
 
 **抖音衛士**係一款畀 Chromium 系瀏覽器用嘅輕量級擴充功能。佢會攔截 `www.douyin.com` 嘗試開啟其他程式嘅常見請求，減少「要開啟 xdg-open 嗎？」呢類提示。裝好之後重新整理網頁就用得。
 
@@ -81,11 +81,13 @@ pnpm build
 
 ## 格式、拼字同發布
 
-`pnpm check` 會檢查格式同英式英文拼字。`pnpm format` 會套用 Prettier 格式，跳過擴充功能原始碼。CSpell 仍然會檢查原始碼。
+`pnpm check` 會檢查格式、英式英文拼字同依賴許可證。`pnpm format` 會套用 Prettier 格式，跳過擴充功能原始碼。CSpell 仍然會檢查原始碼。
+
+開發工具見[開發依賴說明](DEPENDENCIES.md)。
 
 將成個項目連埋 `.github` 放喺儲存庫根目錄。啟用 GitHub Actions，畀發布工作寫入儲存庫內容嘅權限。[工作流程](../../.github/workflows/release.yml)會用內置權杖。
 
-- 推送分支或者開拉取請求時，CI 會檢查格式、拼字同翻譯鍵，再測試同打包。檢查失敗就唔會發布。
+- 推送分支或者開拉取請求時，CI 會檢查格式、拼字、翻譯鍵同依賴許可證，再測試同打包。檢查失敗就唔會發布。
 - 推送去預設分支，包括只改文件，都會喺檢查通過後發布一個安裝包同對應嘅 SHA-256 校驗檔。推送標籤唔會重複建置。
 - 發布標籤用 `build-<run ID>-<attempt>`，擴充功能版本維持 `1.0`。手動載入嘅版本要自己更新。
 
