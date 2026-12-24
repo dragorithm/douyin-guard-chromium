@@ -5,12 +5,13 @@
     "license": "Apache-2.0",
     "packageManager": "pnpm@11.25.0",
     "scripts": {
-        "icons": "node scripts/generate-icons.js",
+        "icons": "node scripts/index.js --generate-icons",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "spellcheck": "cspell --no-progress --gitignore '**/*' '.github/**/*.yml'",
-        "check": "pnpm format:check && pnpm spellcheck",
-        "test": "node --test tests/guard.test.js",
+        "check:licenses": "node scripts/index.js --check-licenses",
+        "check": "pnpm format:check && pnpm spellcheck && pnpm check:licenses",
+        "test": "node --test tests/",
         "build": "bash build.sh"
     },
     "devDependencies": {

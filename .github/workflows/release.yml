@@ -23,6 +23,8 @@ jobs:
               run: pnpm format:check
             - name: Check spelling with CSpell
               run: pnpm spellcheck
+            - name: Check dependency licences
+              run: pnpm check:licenses
             - run: bash build.sh
             - uses: actions/upload-artifact@v4
               with:

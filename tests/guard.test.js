@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
+const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
 const manifest = readJson(new URL('../extension/manifest.json', import.meta.url))
 
 const Frame = function () {}
@@ -31,7 +31,7 @@ Object.assign(globalThis, {
     HTMLAnchorElement: Link,
     HTMLAreaElement: Area,
     document: { baseURI: 'https://www.douyin.com/' },
-    window: { open: (url) => url, addEventListener: listen, navigation: { addEventListener: listen } },
+    window: { open: url => url, addEventListener: listen, navigation: { addEventListener: listen } },
 })
 await import('../extension/guard.js')
 

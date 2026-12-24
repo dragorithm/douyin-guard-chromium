@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-node --test tests/guard.test.js
-node scripts/generate-icons.js
+node --test tests/
+node scripts/index.js --generate-icons
 mkdir -p dist
 archive=douyin-guard-chromium.zip
 # Start with an empty archive so that previous builds cannot leave extra files.
