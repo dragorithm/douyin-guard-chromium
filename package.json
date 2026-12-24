@@ -15,8 +15,9 @@
     },
     "devDependencies": {
         "@cspell/dict-en-gb": "^5.0.41",
-        "cspell": "^9.8.0",
+        "cspell": "^10.7.0",
         "prettier": "^3.10.3",
-        "sharp": "0.34.5"
+        "sharp": "0.35.6",
+        "smol-toml": "^1.9.1"
     }
 }
