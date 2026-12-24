@@ -10,7 +10,7 @@
 
 ## 安装方法
 
-1. 从 GitHub Releases 下载最新的 **douyin-guard-chromium.zip**，解压到长期保留的文件夹。如果使用源码，请在项目根目录依次运行 `pnpm install --frozen-lockfile` 和 `pnpm icons`，再加载 [extension](../../extension/) 目录。
+1. 从 GitHub Releases 下载最新的 `douyin-guard-chromium-<version>-<build>.zip`，解压到长期保留的文件夹。如果使用源码，请在项目根目录依次运行 `pnpm install --frozen-lockfile` 和 `pnpm icons`，再加载 [extension](../../extension/) 目录。
 2. 打开 `chrome://extensions/` (Chrome / ungoogled-chromium) / `edge://extensions/` (Edge) / `brave://extensions/` (Brave)，开启「开发者模式」，选择「加载已解压的扩展程序」。
 3. 选择包含 `manifest.json` 的文件夹，刷新已打开的抖音标签页。
 4. 如需卸载，在扩展管理页面点击「移除」，然后刷新页面。
@@ -71,12 +71,12 @@ AI 测试在 GNU/Linux 本地模拟页面上使用 `bytedance://test`。
 pnpm install --frozen-lockfile
 pnpm test
 pnpm build
-(cd dist && sha256sum -c douyin-guard-chromium.zip.sha256)
+(cd dist && sha256sum -c *.zip.sha256)
 ```
 
 [单元测试](../../tests/guard.test.js)通过模拟浏览器接口，检查哪些链接会被拦截或放行。
 
-构建时，Sharp 从 [SVG 图标](../../assets/icon.svg)生成清单指定尺寸的 PNG。Git 忽略 `extension/icons/`。构建脚本运行测试，将扩展、图标和许可文件打包，检查 ZIP 并生成 SHA-256 校验文件。
+构建时，Sharp 从 [SVG 图标](../../assets/icon.svg)生成清单指定尺寸的 PNG。Git 忽略 `extension/icons/`。构建脚本运行测试，将扩展、图标和许可文件打包，检查 ZIP 并生成 SHA-256 校验文件。构建在 `dist/` 中生成 `douyin-guard-chromium-<version>-<build>.zip` 及对应的 `.sha256` 文件。版本号取自清单，构建序号在本地默认为 `0`，在 GitHub Actions 中取自工作流运行编号。
 
 ### 在真实网站上验证
 
@@ -96,9 +96,9 @@ pnpm build
 
 - 推送分支或提交拉取请求时，CI 先检查格式、拼写、依赖许可证和链接。检查失败会停止构建，CI 不会修改文件。成功后上传 ZIP 和校验文件。
 - 推送到默认分支并通过检查后，自动发布 GitHub Release。仅修改文档也会触发发布，推送标签不会重复构建。
-- 发布标签采用 `build-<run ID>-<attempt>`。扩展版本仍为 `1.0`，手动加载的扩展需要手动更新。
+- 发布标签与压缩包名称去掉 `.zip` 后缀后一致，因此新的工作流运行无需修改清单版本即可发布。扩展版本仍为 `1.0`，手动加载的扩展需要手动更新。
 
-首次发布后，在 **Actions → Build and release** 确认两项任务均已成功。从 **Releases** 下载两个附件，在下载目录运行 `sha256sum -c douyin-guard-chromium.zip.sha256`。
+首次发布后，在 **Actions → Build and release** 确认两项任务均已成功。从 **Releases** 下载两个附件，在下载目录运行 `sha256sum -c *.zip.sha256`。
 
 ## AI 使用披露
 

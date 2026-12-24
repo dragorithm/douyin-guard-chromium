@@ -31,6 +31,8 @@ jobs:
                   args: --no-progress .
                   fail: true
             - run: bash build.sh
+              env:
+                  BUILD_NUMBER: ${{ github.run_number }}
             - uses: actions/upload-artifact@v4
               with:
                   name: extension
@@ -52,8 +54,9 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
                   GH_REPO: ${{ github.repository }}
               run: |
-                  sha256sum -c douyin-guard-chromium.zip.sha256
-                  tag="build-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-                  gh release create "$tag" douyin-guard-chromium.zip douyin-guard-chromium.zip.sha256 \
+                  archive=$(ls douyin-guard-chromium-*.zip)
+                  sha256sum -c "$archive.sha256"
+                  tag="${archive%.zip}"
+                  gh release create "$tag" "$archive" "$archive.sha256" \
                     --target "$GITHUB_SHA" --title "Douyin Guard for Chromium · $tag" \
-                    --notes "Built from commit $GITHUB_SHA. Extract douyin-guard-chromium.zip and load the extracted folder in your browser."
+                    --notes "Built from commit $GITHUB_SHA. Extract $archive and load the extracted folder in your browser."

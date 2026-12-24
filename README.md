@@ -10,7 +10,7 @@ The extension makes no network requests, stores no browsing data and leaves the 
 
 ## Installation
 
-1. Download **douyin-guard-chromium.zip** from the repository’s latest GitHub Release and extract it into a permanent folder. If you have the source, run `pnpm install --frozen-lockfile` and `pnpm icons` before loading the [extension](extension/) directory.
+1. Download `douyin-guard-chromium-<version>-<build>.zip` from the repository’s latest GitHub Release and extract it into a permanent folder. If you have the source, run `pnpm install --frozen-lockfile` and `pnpm icons` before loading the [extension](extension/) directory.
 2. Open `chrome://extensions/` (Chrome / ungoogled-chromium) / `edge://extensions/` (Edge) / `brave://extensions/` (Brave), enable **Developer mode** and choose **Load unpacked**.
 3. Select the directory containing `manifest.json`. The browser selects the extension name and description using its interface language.
 4. Reload any open Douyin tabs. To uninstall, choose **Remove** on the extensions page and reload those tabs.
@@ -71,12 +71,12 @@ Use Node.js 24, pnpm 11.25.0, Bash, Info-ZIP (`zip` and `unzip`) and GNU Coreuti
 pnpm install --frozen-lockfile
 pnpm test
 pnpm build
-(cd dist && sha256sum -c douyin-guard-chromium.zip.sha256)
+(cd dist && sha256sum -c *.zip.sha256)
 ```
 
 The [unit tests](tests/guard.test.js) use simulated browser interfaces to check which links the extension blocks or allows.
 
-The build runs the tests, packages the extension, icons and licences, checks the ZIP and writes a SHA-256 checksum. You can load the extracted archive using the steps above.
+The build runs the tests, packages the extension, icons and licences, checks the ZIP and writes a SHA-256 checksum. It writes `douyin-guard-chromium-<version>-<build>.zip` and the matching `.sha256` file to `dist/`. The version comes from the manifest; the build number defaults to `0` locally and is set to the workflow run number in GitHub Actions. You can load the extracted archive using the steps above.
 
 ### Check the behaviour on the live site
 
@@ -96,9 +96,9 @@ Place this project’s **contents** at the repository root, including the hidden
 
 - Branch pushes and pull requests check formatting, spelling, dependency licences and links before building. Any check can stop the build. CI leaves files unchanged. Successful builds upload the ZIP and checksum as a workflow artefact.
 - Each successful push to the default branch also publishes a GitHub Release at the pushed commit. This includes documentation changes. Tag pushes do not trigger another build.
-- The release tag uses `build-<run ID>-<attempt>` so a fresh workflow run can publish without editing the manifest version. The extension version remains `1.0`. Unpacked installations require manual updates.
+- The release tag is the archive name without `.zip`, so a fresh workflow run can publish without editing the manifest version. The extension version remains `1.0`. Unpacked installations require manual updates.
 
-To verify the first release, open **Actions → Build and release**, check both jobs, then download both assets from **Releases** and run `sha256sum -c douyin-guard-chromium.zip.sha256` in their directory.
+To verify the first release, open **Actions → Build and release**, check both jobs, then download both assets from **Releases** and run `sha256sum -c *.zip.sha256` in their directory.
 
 ## AI disclosure
 

@@ -8,7 +8,7 @@
 
 ## 點樣安裝？
 
-1. 喺 GitHub Releases 下載 **douyin-guard-chromium.zip**，解壓去一個會長期保留嘅資料夾。
+1. 喺 GitHub Releases 下載 `douyin-guard-chromium-<version>-<build>.zip`，解壓去一個會長期保留嘅資料夾。
 2. 開啟 `chrome://extensions/` (Chrome / ungoogled-chromium) / `edge://extensions/` (Edge) / `brave://extensions/` (Brave)，打開「開發人員模式」，撳「載入未封裝項目」（Load unpacked）。
 3. 揀有 `manifest.json` 嘅資料夾，再重新整理已經開咗嘅抖音分頁。
 4. 想移除嘅話，喺擴充功能管理頁撳「移除」，再重新整理分頁。
@@ -66,10 +66,10 @@ pnpm install --frozen-lockfile
 pnpm check
 pnpm test
 pnpm build
-(cd dist && sha256sum -c douyin-guard-chromium.zip.sha256)
+(cd dist && sha256sum -c *.zip.sha256)
 ```
 
-解壓 `dist/douyin-guard-chromium.zip` 就可以試用，亦可以直接載入 [extension](../../extension/)。Sharp 會用 [SVG 圖示](../../assets/icon.svg) 產生各個尺寸嘅 PNG，Git 會忽略 `extension/icons/`。
+解壓 `dist/douyin-guard-chromium-<version>-<build>.zip` 就可以試用，亦可以直接載入 [extension](../../extension/)。Sharp 會用 [SVG 圖示](../../assets/icon.svg) 產生各個尺寸嘅 PNG，Git 會忽略 `extension/icons/`。建置會喺 `dist/` 產生 ZIP 同對應嘅 `.sha256` 檔案；版本號嚟自清單，建置序號喺本機預設係 `0`，喺 GitHub Actions 就係工作流程執行編號。
 
 [單元測試](../../tests/guard.test.js)會模擬瀏覽器介面，檢查邊啲連結會被攔截、邊啲會放行。
 
@@ -89,7 +89,7 @@ pnpm build
 
 - 推送分支或者開拉取請求時，CI 會檢查格式、拼字、翻譯鍵、依賴許可證同連結，再測試同打包。檢查失敗就唔會發布。
 - 推送去預設分支，包括只改文件，都會喺檢查通過後發布一個安裝包同對應嘅 SHA-256 校驗檔。推送標籤唔會重複建置。
-- 發布標籤用 `build-<run ID>-<attempt>`，擴充功能版本維持 `1.0`。手動載入嘅版本要自己更新。
+- 發布標籤同壓縮檔名去掉 `.zip` 後綴一樣，所以新嘅工作流程執行唔使改清單版本都可以發布。擴充功能版本維持 `1.0`。手動載入嘅版本要自己更新。
 
 ## AI 使用披露
 
