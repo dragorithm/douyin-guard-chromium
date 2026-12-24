@@ -6,7 +6,7 @@ The project requires all dependencies to comply with free and open-source softwa
 
 ## Licence checks
 
-Run `pnpm check:licenses` to check that all dependency licences are included in the [free-licenses.toml](scripts/free-licenses.toml) allowlist.
+Run `pnpm check:licenses` to check dependency licences against the [free-licenses.toml](scripts/free-licenses.toml) allowlist.
 
 ## Categories
 
