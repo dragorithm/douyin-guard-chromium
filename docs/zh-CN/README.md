@@ -46,8 +46,6 @@ AI 测试在 GNU/Linux 本地模拟页面上使用 `bytedance://test`。
 
 扩展名称和说明随浏览器界面语言切换。支持英式英语（`en_GB`）、简体中文（`zh_CN`）和繁体中文（`zh_TW`）。如果没有匹配的翻译，默认显示英式英语。
 
-添加新语言时，将[英文语言文件](../../extension/_locales/en_GB/messages.json)复制到 `extension/_locales/<locale>/messages.json`，只翻译各项的 `message` 值。构建脚本会检查翻译键并打包所有语言文件。
-
 ## 拦截原理
 
 从 [manifest.json](../../extension/manifest.json) 开始。浏览器在 `document_start` 阶段，将 [guard.js](../../extension/guard.js) 注入页面的主执行环境。脚本可以包装网页调用的函数。匹配范围为 `https://www.douyin.com/*`，包括匹配的子框架和符合条件的关联空白框架。
@@ -63,42 +61,9 @@ AI 测试在 GNU/Linux 本地模拟页面上使用 `bytedance://test`。
 
 允许的协议包括 `http:`、`https:`、`about:`、`blob:`、`data:`、`javascript:`、`mailto:` 和 `tel:`。解析失败时脚本会放行。邮件和电话链接仍可能打开外部应用。脚本不会判断链接是否安全，也无法覆盖其他框架、浏览器自身的操作或网页重新替换函数的情况。
 
-## 构建与测试
+## 参与贡献
 
-在 GNU/Linux 上准备 Node.js 24、pnpm 11.25.0、Bash、Info-ZIP（`zip` 和 `unzip`）及 GNU Coreutils。在项目根目录运行以下命令。
-
-```sh
-pnpm install --frozen-lockfile
-pnpm test
-pnpm build
-(cd dist && sha256sum -c *.zip.sha256)
-```
-
-[单元测试](../../tests/guard.test.js)通过模拟浏览器接口，检查哪些链接会被拦截或放行。
-
-构建时，Sharp 从 [SVG 图标](../../assets/icon.svg)生成清单指定尺寸的 PNG。Git 忽略 `extension/icons/`。构建脚本运行测试，将扩展、图标和许可文件打包，检查 ZIP 并生成 SHA-256 校验文件。构建在 `dist/` 中生成 `douyin-guard-chromium-<version>-<build>.zip` 及对应的 `.sha256` 文件。版本号取自清单，构建序号通过 `BUILD_NUMBER` 传入，GitHub Actions 会将其设为工作流运行编号。
-
-### 在真实网站上验证
-
-保持 Brave 用户配置、网址和 Shields 设置一致。先停用扩展并刷新，记录是否出现弹窗，出现时选择「取消」。然后启用扩展，刷新并重复操作。最后再次停用，观察弹窗是否恢复。
-
-如果第一轮没有弹窗，就无法判断拦截是否有效。模拟测试已复现弹窗，线上网站目前的行为和原始弹窗对应的协议仍待确认。
-
-## 格式和拼写
-
-开发时使用 Node.js 24、pnpm 11.25.0 和 lychee。安装依赖后，运行 `pnpm check` 检查代码格式、英式英语拼写、依赖许可证和链接。运行 `pnpm format` 应用 Prettier 格式。Prettier 会跳过扩展源码，CSpell 仍会检查这些文件。
-
-开发工具见[开发依赖说明](DEPENDENCIES.md)。
-
-## 通过 GitHub 发布
-
-将项目内容放在仓库根目录，包含隐藏的 `.github` 目录。启用 GitHub Actions，允许发布任务写入仓库内容。[工作流](../../.github/workflows/release.yml)使用内置令牌，无需个人令牌。
-
-- 推送分支或提交拉取请求时，CI 先检查格式、拼写、依赖许可证和链接。检查失败会停止构建，CI 不会修改文件。成功后上传 ZIP 和校验文件。
-- 推送到默认分支并通过检查后，自动发布 GitHub Release。仅修改文档也会触发发布，推送标签不会重复构建。
-- 发布标签与压缩包名称去掉 `.zip` 后缀后一致，因此新的工作流运行无需修改清单版本即可发布。手动加载的扩展需要手动更新。
-
-首次发布后，在 **Actions → Build and release** 确认两项任务均已成功。从 **Releases** 下载两个附件，在下载目录运行 `sha256sum -c *.zip.sha256`。
+构建、测试、格式检查、许可证检查、链接检查和发布说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## AI 使用披露
 

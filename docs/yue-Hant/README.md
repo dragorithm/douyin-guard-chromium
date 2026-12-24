@@ -57,39 +57,9 @@ AI 喺 GNU/Linux 用本機模擬網頁測試 `bytedance://test`。
 
 擴充功能唔會發出網絡請求、儲存瀏覽紀錄或者更改系統設定。你自己撳嘅連結都可能被攔截。想開桌面版，可以先停用擴充功能，再重新整理網頁。
 
-## 建置同測試
+## 參與貢獻
 
-喺 GNU/Linux 準備好 Node.js 24、pnpm 11.25.0、Bash、Info-ZIP 同 GNU Coreutils，再喺項目根目錄執行以下指令。
-
-```sh
-pnpm install --frozen-lockfile
-pnpm check
-pnpm test
-pnpm build
-(cd dist && sha256sum -c *.zip.sha256)
-```
-
-解壓 `dist/douyin-guard-chromium-<version>-<build>.zip` 就可以試用，亦可以直接載入 [extension](../../extension/)。Sharp 會用 [SVG 圖示](../../assets/icon.svg) 產生各個尺寸嘅 PNG，Git 會忽略 `extension/icons/`。建置會喺 `dist/` 產生 ZIP 同對應嘅 `.sha256` 檔案；版本號嚟自清單，建置序號透過 `BUILD_NUMBER` 傳入，GitHub Actions 會將佢設為工作流程執行編號。
-
-[單元測試](../../tests/guard.test.js)會模擬瀏覽器介面，檢查邊啲連結會被攔截、邊啲會放行。
-
-### 喺真正嘅抖音網頁驗證
-
-用同一個 Brave 設定檔、網址同 Shields 設定。先停用擴充功能，重新整理網頁，睇吓有冇提示。有就撳「取消」。再啟用擴充功能，重複相同步驟，最後停用多一次，睇吓提示會唔會再出現。
-
-如果第一次已經冇提示，就未能判斷攔截有冇效。我哋仲未確認抖音目前用緊邊個協議。
-
-## 格式、拼字同發布
-
-`pnpm check` 會檢查格式、英式英文拼字、依賴許可證同連結（要先裝 lychee）。`pnpm format` 會套用 Prettier 格式，跳過擴充功能原始碼。CSpell 仍然會檢查原始碼。
-
-開發工具見[開發依賴說明](DEPENDENCIES.md)。
-
-將成個項目連埋 `.github` 放喺儲存庫根目錄。啟用 GitHub Actions，畀發布工作寫入儲存庫內容嘅權限。[工作流程](../../.github/workflows/release.yml)會用內置權杖。
-
-- 推送分支或者開拉取請求時，CI 會檢查格式、拼字、翻譯鍵、依賴許可證同連結，再測試同打包。檢查失敗就唔會發布。
-- 推送去預設分支，包括只改文件，都會喺檢查通過後發布一個安裝包同對應嘅 SHA-256 校驗檔。推送標籤唔會重複建置。
-- 發布標籤同壓縮檔名去掉 `.zip` 後綴一樣，所以新嘅工作流程執行唔使改清單版本都可以發布。手動載入嘅版本要自己更新。
+建置、測試、格式檢查、許可證檢查、連結檢查同發布說明見 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## AI 使用披露
 
