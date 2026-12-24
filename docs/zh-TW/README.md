@@ -76,7 +76,7 @@ pnpm build
 
 [單元測試](../../tests/guard.test.js)透過模擬瀏覽器介面，檢查哪些連結會被攔截或放行。
 
-構建時，Sharp 從 [SVG 圖示](../../assets/icon.svg)生成清單指定尺寸的 PNG。Git 忽略 `extension/icons/`。構建指令碼執行測試，將擴充功能、圖示和許可檔案打包，檢查 ZIP 並生成 SHA-256 校驗檔案。構建會在 `dist/` 中產生 `douyin-guard-chromium-<version>-<build>.zip` 及對應的 `.sha256` 檔案。版本號取自清單，構建序號在本機預設為 `0`，在 GitHub Actions 中取自工作流程執行編號。
+構建時，Sharp 從 [SVG 圖示](../../assets/icon.svg)生成清單指定尺寸的 PNG。Git 忽略 `extension/icons/`。構建指令碼執行測試，將擴充功能、圖示和許可檔案打包，檢查 ZIP 並生成 SHA-256 校驗檔案。構建會在 `dist/` 中產生 `douyin-guard-chromium-<version>-<build>.zip` 及對應的 `.sha256` 檔案。版本號取自清單，構建序號透過 `BUILD_NUMBER` 傳入，GitHub Actions 會將其設為工作流程執行編號。
 
 ### 在真實網站上驗證
 
@@ -96,7 +96,7 @@ pnpm build
 
 - 推送分支或提交拉取請求時，CI 先檢查格式、拼寫、依賴許可證和連結。檢查失敗會停止構建，CI 不會修改檔案。成功後上傳 ZIP 和校驗檔案。
 - 推送到預設分支並透過檢查後，自動釋出 GitHub Release。僅修改文件也會觸發釋出，推送標籤不會重複構建。
-- 釋出標籤與壓縮檔名稱去掉 `.zip` 後綴後一致，因此新的工作流程執行無需修改清單版本即可釋出。擴充功能版本仍為 `1.0`，手動載入的擴充功能需要手動更新。
+- 釋出標籤與壓縮檔名稱去掉 `.zip` 後綴後一致，因此新的工作流程執行無需修改清單版本即可釋出。手動載入的擴充功能需要手動更新。
 
 首次釋出後，在 **Actions → Build and release** 確認兩項任務均已成功。從 **Releases** 下載兩個附件，在下載目錄執行 `sha256sum -c *.zip.sha256`。
 
