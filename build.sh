@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-node --test tests/
+pnpm test
 node scripts/index.js --generate-icons
 mkdir -p dist
 archive=douyin-guard-chromium.zip
