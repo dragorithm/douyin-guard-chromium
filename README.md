@@ -86,7 +86,7 @@ If the first run produces no prompt, the comparison is inconclusive. Earlier tes
 
 ## Formatting and spelling
 
-Use Node.js 24 and pnpm 11.25.0 for development. Run `pnpm install --frozen-lockfile`, then `pnpm check` to check formatting, British English spelling and dependency licences. Run `pnpm format` to apply Prettier. The original extension files are excluded from formatting to preserve their exact contents. CSpell still checks them.
+Use Node.js 24, pnpm 11.25.0 and lychee for development. Run `pnpm install --frozen-lockfile`, then `pnpm check` to check formatting, British English spelling, dependency licences and links. Run `pnpm format` to apply Prettier. The original extension files are excluded from formatting to preserve their exact contents. CSpell still checks them.
 
 See [development dependencies](DEPENDENCIES.md) for the tools used for development.
 
@@ -94,7 +94,7 @@ See [development dependencies](DEPENDENCIES.md) for the tools used for developme
 
 Place this project’s **contents** at the repository root, including the hidden `.github` directory. Enable GitHub Actions and allow the release job to write repository contents. The [workflow](.github/workflows/release.yml) uses the built-in GitHub token. No personal token is required.
 
-- Branch pushes and pull requests check formatting, spelling and dependency licences before building. Any check can stop the build. CI leaves files unchanged. Successful builds upload the ZIP and checksum as a workflow artefact.
+- Branch pushes and pull requests check formatting, spelling, dependency licences and links before building. Any check can stop the build. CI leaves files unchanged. Successful builds upload the ZIP and checksum as a workflow artefact.
 - Each successful push to the default branch also publishes a GitHub Release at the pushed commit. This includes documentation changes. Tag pushes do not trigger another build.
 - The release tag uses `build-<run ID>-<attempt>` so a fresh workflow run can publish without editing the manifest version. The extension version remains `1.0`. Unpacked installations require manual updates.
 

@@ -10,7 +10,8 @@
         "format:check": "prettier --check .",
         "spellcheck": "cspell --no-progress --gitignore '**/*' '.github/**/*.yml'",
         "check:licenses": "node scripts/index.js --check-licenses",
-        "check": "pnpm format:check && pnpm spellcheck && pnpm check:licenses",
+        "check:link": "lychee --no-progress .",
+        "check": "pnpm format:check && pnpm spellcheck && pnpm check:licenses && pnpm check:link",
         "test": "node --test tests/",
         "build": "bash build.sh"
     },

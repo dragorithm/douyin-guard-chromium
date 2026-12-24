@@ -3,5 +3,5 @@
     "language": "en-GB",
     "import": ["@cspell/dict-en-gb/cspell-ext.json"],
     "ignorePaths": ["node_modules/**", "dist/**", "pnpm-lock.yaml", "LICENSE", "extension/ICON-LICENCE.txt", "assets/icon.svg"],
-    "words": ["Douyin", "bytedance", "jingxuan", "pnpm", "labelledby", "rect", "smol", "ungoogled"]
+    "words": ["Douyin", "bytedance", "jingxuan", "pnpm", "labelledby", "lychee", "lycheeverse", "rect", "smol", "ungoogled"]
 }

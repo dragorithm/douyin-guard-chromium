@@ -86,7 +86,7 @@ pnpm build
 
 ## 格式和拼寫
 
-安裝依賴後，執行 `pnpm check` 檢查程式碼格式、英式英語拼寫和依賴許可證。執行 `pnpm format` 應用 Prettier 格式。Prettier 會跳過擴充功能原始碼，CSpell 仍會檢查這些檔案。
+開發時使用 Node.js 24、pnpm 11.25.0 和 lychee。安裝依賴後，執行 `pnpm check` 檢查程式碼格式、英式英語拼寫、依賴許可證和連結。執行 `pnpm format` 應用 Prettier 格式。Prettier 會跳過擴充功能原始碼，CSpell 仍會檢查這些檔案。
 
 開發工具見[開發依賴說明](DEPENDENCIES.md)。
 
@@ -94,7 +94,7 @@ pnpm build
 
 將專案內容放在儲存庫根目錄，包含隱藏的 `.github` 目錄。啟用 GitHub Actions，允許釋出任務寫入儲存庫內容。[工作流](../../.github/workflows/release.yml)使用內建令牌，無需個人令牌。
 
-- 推送分支或提交拉取請求時，CI 先檢查格式、拼寫和依賴許可證。檢查失敗會停止構建，CI 不會修改檔案。成功後上傳 ZIP 和校驗檔案。
+- 推送分支或提交拉取請求時，CI 先檢查格式、拼寫、依賴許可證和連結。檢查失敗會停止構建，CI 不會修改檔案。成功後上傳 ZIP 和校驗檔案。
 - 推送到預設分支並透過檢查後，自動釋出 GitHub Release。僅修改文件也會觸發釋出，推送標籤不會重複構建。
 - 釋出標籤採用 `build-<run ID>-<attempt>`。擴充功能版本仍為 `1.0`，手動載入的擴充功能需要手動更新。
 
